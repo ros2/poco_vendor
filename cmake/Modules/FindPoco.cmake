@@ -121,11 +121,11 @@ set(Poco_FOUND 0)
 # check if found Poco version is at least version 1.4.1p1
 # since older versions don't use recursive mutexes (on Linux)
 if(Poco_INCLUDE_DIR)
-  find_file (
-      Poco_VERSION_FILE NAMES "Version.h"
-      PATHS "${Poco_INCLUDE_DIR}"
-      PATH_SUFFIXES "Poco" "Foundation/include/Poco"
-      DOC "Path of Poco/Version.h file"
+  find_file(
+    Poco_VERSION_FILE NAMES "Version.h"
+    PATHS "${Poco_INCLUDE_DIR}"
+    PATH_SUFFIXES "Poco" "Foundation/include/Poco"
+    DOC "Path of Poco/Version.h file"
     NO_DEFAULT_PATH
   )
   if(NOT Poco_VERSION_FILE)
