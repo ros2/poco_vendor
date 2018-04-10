@@ -12,7 +12,7 @@ function(get_poco)
   set(options)
   set(oneValueArgs BUILD_TYPE)
   set(multiValueArgs)
-  cmake_parse_arguments(get_poco "${options}" "${oneValueArgs}" "${multiValueArgs}" ${ARGN} )
+  cmake_parse_arguments(get_poco "${options}" "${oneValueArgs}" "${multiValueArgs}" ${ARGN})
 
   # If Poco was not found, download and build from source
   set(extra_cmake_args)
