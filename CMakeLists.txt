@@ -40,7 +40,8 @@ function(get_poco)
         list(APPEND extra_cmake_args "-DANDROID_CPP_FEATURES=${ANDROID_CPP_FEATURES}")
       endif()
       if(DEFINED ANDROID_FUNCTION_LEVEL_LINKING)
-        list(APPEND extra_cmake_args "-DANDROID_FUNCTION_LEVEL_LINKING=${ANDROID_FUNCTION_LEVEL_LINKING}")
+        list(APPEND extra_cmake_args
+          "-DANDROID_FUNCTION_LEVEL_LINKING=${ANDROID_FUNCTION_LEVEL_LINKING}")
       endif()
       if(DEFINED ANDROID_NATIVE_API_LEVEL)
         list(APPEND extra_cmake_args "-DANDROID_NATIVE_API_LEVEL=${ANDROID_NATIVE_API_LEVEL}")
@@ -81,7 +82,8 @@ function(get_poco)
   )
 
   # The external project will install to the build folder, but we'll install that on make install.
-  install(DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/poco_install_${get_poco_BUILD_TYPE}/ DESTINATION ${CMAKE_INSTALL_PREFIX})
+  install(DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/poco_install_${get_poco_BUILD_TYPE}/
+    DESTINATION ${CMAKE_INSTALL_PREFIX})
 endfunction()
 
 if(NOT Poco_FOUND)
@@ -95,8 +97,10 @@ if(NOT Poco_FOUND)
   get_poco(BUILD_TYPE ${CMAKE_BUILD_TYPE})
 endif()
 
-configure_file(poco_vendorConfig.cmake.in "${PROJECT_BINARY_DIR}/poco_vendorConfig.cmake" @ONLY)
-configure_file(poco_vendorConfig-version.cmake.in "${PROJECT_BINARY_DIR}/poco_vendorConfig-version.cmake" @ONLY)
+configure_file(poco_vendorConfig.cmake.in
+  "${PROJECT_BINARY_DIR}/poco_vendorConfig.cmake" @ONLY)
+configure_file(poco_vendorConfig-version.cmake.in
+  "${PROJECT_BINARY_DIR}/poco_vendorConfig-version.cmake" @ONLY)
 
 install(DIRECTORY cmake DESTINATION share/${PROJECT_NAME})
 
