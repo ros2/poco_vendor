@@ -76,6 +76,7 @@ function(get_poco)
       -DENABLE_UTIL:BOOL=OFF
       -DENABLE_XML:BOOL=OFF
       -DENABLE_ZIP:BOOL=OFF
+      -DCMAKE_Debug_POSTFIX=d
       -DCMAKE_INSTALL_PREFIX=${CMAKE_CURRENT_BINARY_DIR}/poco_install_${get_poco_BUILD_TYPE}
       ${extra_cmake_args}
       -Wno-dev
