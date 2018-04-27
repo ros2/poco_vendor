@@ -80,6 +80,7 @@ function(get_poco)
       -DCMAKE_INSTALL_PREFIX=${CMAKE_CURRENT_BINARY_DIR}/poco_install_${get_poco_BUILD_TYPE}
       ${extra_cmake_args}
       -Wno-dev
+      --trace
   )
 
   # The external project will install to the build folder, but we'll install that on make install.
