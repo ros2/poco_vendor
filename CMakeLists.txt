@@ -59,8 +59,9 @@ function(get_poco)
   endif()
   include(ExternalProject)
 
-  # Set build command explicitly because ExternalProject uses parent project config type when using visual studio
+  # Set build/install commands explicitly because ExternalProject uses parent project config type when using visual studio
   set(poco_build_command ${CMAKE_COMMAND} --build . --config ${get_poco_BUILD_TYPE})
+  set(poco_install_command ${CMAKE_COMMAND} --build . --config ${get_poco_BUILD_TYPE} --target install)
 
   ExternalProject_Add(poco-1.7.7-${get_poco_BUILD_TYPE}
     URL https://github.com/pocoproject/poco/archive/poco-1.7.7-release.tar.gz
@@ -85,6 +86,7 @@ function(get_poco)
       ${extra_cmake_args}
       -Wno-dev
     BUILD_COMMAND ${poco_build_command}
+    INSTALL_COMMAND ${poco_install_command}
   )
 
   # The external project will install to the build folder, but we'll install that on make install.
