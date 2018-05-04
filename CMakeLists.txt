@@ -1,25 +1,14 @@
 cmake_minimum_required(VERSION 2.8.3)
+cmake_policy(SET CMP0048 NEW)
 
-project(poco_vendor)
+project(poco_vendor VERSION "1.0.0")
 
-set(PACKAGE_VERSION "1.0.0")
-
-list(INSERT CMAKE_MODULE_PATH 0 "${CMAKE_CURRENT_SOURCE_DIR}/cmake/Modules")
 find_package(Poco COMPONENTS Foundation)
 
-
-function(get_poco)
-  set(options)
-  set(oneValueArgs BUILD_TYPE)
-  set(multiValueArgs)
-  cmake_parse_arguments(get_poco "${options}" "${oneValueArgs}" "${multiValueArgs}" ${ARGN})
-
+if(NOT Poco_FOUND)
   # If Poco was not found, download and build from source
-  set(extra_cmake_args)
-  if(DEFINED get_poco_BUILD_TYPE)
-    list(APPEND extra_cmake_args -DCMAKE_BUILD_TYPE=${get_poco_BUILD_TYPE})
-  else()
-    set(get_poco_BUILD_TYPE "None")
+  if(DEFINED CMAKE_BUILD_TYPE)
+    list(APPEND extra_cmake_args -DCMAKE_BUILD_TYPE=${CMAKE_BUILD_TYPE})
   endif()
   if(WIN32)
     list(APPEND extra_cmake_args "-DCMAKE_CXX_FLAGS=/wd4244 /wd4530 /wd4577")
@@ -59,15 +48,9 @@ function(get_poco)
   endif()
   include(ExternalProject)
 
-  # If build command is not set then ExternalProject uses parent project config type when using visual studio
-  set(poco_build_command ${CMAKE_COMMAND} --build . --config ${get_poco_BUILD_TYPE} --target install)
-  # Clear install command because build command is doing installation.
-  # When build/install steps are separate ExternalProject uses the wrong visual studio build tools version
-  set(poco_install_command "")
-
-  ExternalProject_Add(poco-1.7.7-${get_poco_BUILD_TYPE}
-    URL https://github.com/pocoproject/poco/archive/poco-1.7.7-release.tar.gz
-    URL_MD5 247b97b545715dc38c8619e412fbcd96
+  ExternalProject_Add(poco-1.8.0.1-release
+    URL https://github.com/pocoproject/poco/archive/poco-1.8.0.1-release.tar.gz
+    URL_MD5 07aa03d7976d0dbc141d95821c104c10
     TIMEOUT 600
     CMAKE_ARGS
       -DENABLE_CPPUNIT:BOOL=OFF
@@ -83,36 +66,25 @@ function(get_poco)
       -DENABLE_UTIL:BOOL=OFF
       -DENABLE_XML:BOOL=OFF
       -DENABLE_ZIP:BOOL=OFF
-      -DCMAKE_DEBUG_POSTFIX=d
-      -DCMAKE_INSTALL_PREFIX=${CMAKE_CURRENT_BINARY_DIR}/poco_install_${get_poco_BUILD_TYPE}
+      -DCMAKE_INSTALL_PREFIX=${CMAKE_CURRENT_BINARY_DIR}/poco_external_project_install
       ${extra_cmake_args}
       -Wno-dev
-    BUILD_COMMAND ${poco_build_command}
-    INSTALL_COMMAND ${poco_install_command}
   )
 
   # The external project will install to the build folder, but we'll install that on make install.
-  install(DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/poco_install_${get_poco_BUILD_TYPE}/
+  install(DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/poco_external_project_install/
     DESTINATION ${CMAKE_INSTALL_PREFIX})
-endfunction()
-
-if(NOT Poco_FOUND)
-  # Always build a debug and a release version of poco
-  if("${CMAKE_BUILD_TYPE}" STREQUAL "Debug")
-    get_poco(BUILD_TYPE Release)
-  else()
-    get_poco(BUILD_TYPE Debug)
-  endif()
-
-  get_poco(BUILD_TYPE ${CMAKE_BUILD_TYPE})
+else()
+  message(STATUS "Found Poco ${Poco_VERSION}")
 endif()
 
 configure_file(poco_vendorConfig.cmake.in
   "${PROJECT_BINARY_DIR}/poco_vendorConfig.cmake" @ONLY)
-configure_file(poco_vendorConfig-version.cmake.in
-  "${PROJECT_BINARY_DIR}/poco_vendorConfig-version.cmake" @ONLY)
 
-install(DIRECTORY cmake DESTINATION share/${PROJECT_NAME})
+include(CMakePackageConfigHelpers)
+write_basic_package_version_file(
+  "${PROJECT_BINARY_DIR}/poco_vendorConfig-version.cmake"
+  COMPATIBILITY AnyNewerVersion)
 
 install(FILES
   "${PROJECT_BINARY_DIR}/poco_vendorConfig.cmake"
