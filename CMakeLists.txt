@@ -3,7 +3,7 @@ cmake_policy(SET CMP0048 NEW)
 
 project(poco_vendor VERSION "1.0.0")
 
-find_package(Poco COMPONENTS Foundation)
+find_package(Poco COMPONENTS Foundation QUIET)
 
 if(NOT Poco_FOUND)
   # If Poco was not found, download and build from source
