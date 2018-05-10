@@ -1,5 +1,4 @@
 cmake_minimum_required(VERSION 3.5)
-cmake_policy(SET CMP0048 NEW)
 project(poco_vendor VERSION "1.0.0")
 
 # Can work with poco 1.4.1p1 (earliest to use recursive mutexes on Linux)
