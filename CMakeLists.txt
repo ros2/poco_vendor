@@ -1,9 +1,10 @@
-cmake_minimum_required(VERSION 2.8.3)
+cmake_minimum_required(VERSION 3.5)
 cmake_policy(SET CMP0048 NEW)
-
 project(poco_vendor VERSION "1.0.0")
 
-find_package(Poco COMPONENTS Foundation QUIET)
+# Can work with poco 1.4.1p1 (earliest to use recursive mutexes on Linux)
+# 1.6.1 is the first version to ship with PocoConfigVersion.cmake
+find_package(Poco "1.6.1" COMPONENTS Foundation QUIET)
 
 if(NOT Poco_FOUND)
   # If Poco was not found, download and build from source
