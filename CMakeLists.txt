@@ -1,8 +1,6 @@
 cmake_minimum_required(VERSION 3.5)
 project(poco_vendor VERSION "1.1.1")
 
-find_package(ament_cmake REQUIRED)
-
 option(FORCE_BUILD_VENDOR_PKG
   "Build Poco from source, even if system-installed package is available"
   OFF)
@@ -108,8 +106,16 @@ install(FILES
   DESTINATION share/${PROJECT_NAME}/cmake)
 
 if(BUILD_TESTING)
-  find_package(ament_lint_auto REQUIRED)
-  ament_lint_auto_find_test_dependencies()
+  find_package(ament_cmake_copyright QUIET)
+  find_package(ament_cmake_lint_cmake QUIET)
+  find_package(ament_cmake_xmllint QUIET)
+  if(ament_cmake_copyright_FOUND)
+    ament_copyright()
+  endif()
+  if(ament_cmake_lint_cmake_FOUND)
+    ament_lint_cmake()
+  endif()
+  if(ament_cmake_xmllint_FOUND)
+    ament_xmllint()
+  endif()
 endif()
-
-ament_package()

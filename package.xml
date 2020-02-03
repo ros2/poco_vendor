@@ -10,7 +10,6 @@
   <license>Apache License 2.0</license> <!-- The contents of this vendor package are Apache 2.0 -->
   <license>Boost Software License 1.0</license> <!-- poco is licensed under the Boost Software License 1.0 (https://pocoproject.org/license.html) -->
   <buildtool_depend>cmake</buildtool_depend>
-  <buildtool_depend>ament_cmake</buildtool_depend>
 
   <buildtool_export_depend>cmake</buildtool_export_depend>
 
@@ -18,8 +17,10 @@
   <depend>pcre</depend>
   <depend>zlib</depend>
 
-  <test_depend>ament_lint_auto</test_depend>
-  <test_depend>ament_lint_common</test_depend>
+  <test_depend>ament_package</test_depend>
+  <test_depend>ament_cmake_copyright</test_depend>
+  <test_depend>ament_cmake_lint_cmake</test_depend>
+  <test_depend>ament_cmake_xmllint</test_depend>
 
   <export>
     <build_type>cmake</build_type>
