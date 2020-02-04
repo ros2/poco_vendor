@@ -11,6 +11,7 @@ if(NOT FORCE_BUILD_VENDOR_PKG)
   find_package(Poco "1.6.1" COMPONENTS Foundation QUIET)
 endif()
 
+
 if(NOT Poco_FOUND)
   set(POCO_CXX_FLAGS ${CMAKE_CXX_FLAGS})
 
