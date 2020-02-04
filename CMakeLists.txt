@@ -105,6 +105,7 @@ install(FILES
   "${PROJECT_BINARY_DIR}/poco_vendorConfig-version.cmake"
   DESTINATION share/${PROJECT_NAME}/cmake)
 
+find_package(ament_cmake_test QUIET)
 if(BUILD_TESTING)
   find_package(ament_cmake_copyright QUIET)
   find_package(ament_cmake_lint_cmake QUIET)
